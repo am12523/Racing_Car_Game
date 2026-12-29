@@ -23,6 +23,12 @@ test('one lane is always left open', () => {
   assert.deepEqual(openLanes(near.slice(0, 2)), [2, 3]);
 });
 
+test('letting go of the wheel puts the car in a lane', () => {
+  const g = newGame();
+  for (let i = 0; i < 40; i++) step(g, 1 / 60, 0, () => 0);
+  assert.equal(g.x, laneX(2));
+});
+
 test('speed rises and levels off', () => {
   assert.equal(speedAt(0), 260);
   assert.ok(speedAt(5000) > speedAt(1000) && speedAt(1e9) <= 620);
